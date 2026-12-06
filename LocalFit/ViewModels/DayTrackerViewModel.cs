@@ -119,7 +119,7 @@ public partial class DayTrackerViewModel : ObservableObject
 
     public DayTrackerViewModel(MainViewModel mainViewModel)
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = DateOnly.FromDateTime(DateTime.Now);
         using var db = new UserContext();
         var day = db.Day.Include(x => x.FoodsEaten).ThenInclude(x => x.Preset).FirstOrDefault(x => x.Date == today);
         if (day == null)

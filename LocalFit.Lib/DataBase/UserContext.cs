@@ -89,8 +89,14 @@ public class WeightTracker
     {
         get
         {
-            var difference = DateTime.UtcNow - BirthDate.ToDateTime(TimeOnly.MinValue);
-            return (int)(difference.TotalDays / 365.25);
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            var age = today.Year - BirthDate.Year;
+            if (today < BirthDate.AddYears(age))
+            {
+                age--;
+            }
+
+            return age;
         }
     }
 }
@@ -98,7 +104,7 @@ public class WeightTracker
 [PrimaryKey(nameof(Date))]
 public class DayTracker
 {
-    public DateOnly Date { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateOnly Date { get; set; } = DateOnly.FromDateTime(DateTime.Now);
     public List<FoodEaten> FoodsEaten { get; set; } = new();
 
     public FitnessGoal? Goal { get; set; }
