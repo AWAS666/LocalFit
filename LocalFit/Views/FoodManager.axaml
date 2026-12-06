@@ -65,7 +65,7 @@
 									Grid.Column="2" 
 									Margin="10,0"
 									Background="Transparent">
-								<LucideIcon Kind="Trash2" Size="20"/>
+								<LucideIcon Kind="Trash" Size="20"/>
 							</Button>
 						</Grid>
 					</Border>
