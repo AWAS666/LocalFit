@@ -37,22 +37,22 @@
 			
 			<Border Background="#222222" CornerRadius="8" Padding="15" Grid.Row="0" Grid.Column="1">
 				<StackPanel>
-					<TextBlock Text="{x:Static lang:Resources.DayTracker_Protein}" FontSize="12" Foreground="{Binding ProteinForegroundColor}" Opacity="0.9"/>
-					<TextBlock Text="{Binding ProteinDisplay}" FontSize="24" FontWeight="Bold" Foreground="{Binding ProteinForegroundColor}"/>
+					<TextBlock Text="{x:Static lang:Resources.DayTracker_Protein}" FontSize="12" Foreground="#DDDDDD" Opacity="0.9"/>
+					<TextBlock Text="{Binding ProteinDisplay}" FontSize="24" FontWeight="Bold" Foreground="#DDDDDD"/>
 				</StackPanel>
 			</Border>
 			
 			<Border Background="#222222" CornerRadius="8" Padding="15" Grid.Row="1" Grid.Column="0">
 				<StackPanel>
-					<TextBlock Text="{x:Static lang:Resources.DayTracker_Fat}" FontSize="12" Foreground="{Binding FatForegroundColor}" Opacity="0.9"/>
-					<TextBlock Text="{Binding FatDisplay}" FontSize="24" FontWeight="Bold" Foreground="{Binding FatForegroundColor}"/>
+					<TextBlock Text="{x:Static lang:Resources.DayTracker_Fat}" FontSize="12" Foreground="#DDDDDD" Opacity="0.9"/>
+					<TextBlock Text="{Binding FatDisplay}" FontSize="24" FontWeight="Bold" Foreground="#DDDDDD"/>
 				</StackPanel>
 			</Border>
 			
 			<Border Background="#222222" CornerRadius="8" Padding="15" Grid.Row="1" Grid.Column="1">
 				<StackPanel>
-					<TextBlock Text="{x:Static lang:Resources.DayTracker_Carbs}" FontSize="12" Foreground="{Binding CarbsForegroundColor}" Opacity="0.9"/>
-					<TextBlock Text="{Binding CarbsDisplay}" FontSize="24" FontWeight="Bold" Foreground="{Binding CarbsForegroundColor}"/>
+					<TextBlock Text="{x:Static lang:Resources.DayTracker_Carbs}" FontSize="12" Foreground="#DDDDDD" Opacity="0.9"/>
+					<TextBlock Text="{Binding CarbsDisplay}" FontSize="24" FontWeight="Bold" Foreground="#DDDDDD"/>
 				</StackPanel>
 			</Border>
 		</Grid>

@@ -41,22 +41,17 @@ public partial class DayTrackerViewModel : ObservableObject
     [ObservableProperty]
     private NutritionResult goalNutrition = new();
 
-    public string CaloriesDisplay => GetDisplay(TotalCalories, GoalNutrition.Calories, 0);
-    public string ProteinDisplay => GetDisplay(TotalProtein, GoalNutrition.ProteinGrams, 1);
-    public string FatDisplay => GetDisplay(TotalFat, GoalNutrition.FatGrams, 1);
-    public string CarbsDisplay => GetDisplay(TotalCarbs, GoalNutrition.CarbsGrams, 1);
+    public string CaloriesDisplay => GetDisplay(TotalCalories, GoalNutrition.Calories);
+    public string ProteinDisplay => GetDisplay(TotalProtein, GoalNutrition.ProteinGrams);
+    public string FatDisplay => GetDisplay(TotalFat, GoalNutrition.FatGrams);
+    public string CarbsDisplay => GetDisplay(TotalCarbs, GoalNutrition.CarbsGrams);
 
     public string CaloriesForegroundColor => GetForegroundColor(TotalCalories, GoalNutrition.Calories);
-    public string ProteinForegroundColor => GetForegroundColor(TotalProtein, GoalNutrition.ProteinGrams);
-    public string FatForegroundColor => GetForegroundColor(TotalFat, GoalNutrition.FatGrams);
-    public string CarbsForegroundColor => GetForegroundColor(TotalCarbs, GoalNutrition.CarbsGrams);
 
-    private static string GetDisplay(decimal current, decimal goal, int decimals)
+    private static string GetDisplay(decimal current, decimal goal)
     {
         if (goal <= 0) return $"{current:F0}";
-        return decimals == 0
-            ? $"{current:F0}/{goal:F0}"
-            : $"{current:F0}/{goal:F0}";
+        return $"{current:F0}/{goal:F0}";
     }
 
     private static string GetForegroundColor(decimal current, decimal goal)
@@ -79,18 +74,7 @@ public partial class DayTrackerViewModel : ObservableObject
 
     private NutritionResult CalculateGoalNutrition()
     {
-        if (Current?.Weight == null || Current?.Goal == null)
-            return new NutritionResult();
-
-        return BMRCalculator.CalculateDailyNutrition(
-            Current.Weight.Weight,
-            Current.Weight.Height,
-            Current.Weight.Age,
-            Current.Goal.Sex,
-            Current.Goal.FitLevel,
-            Current.Goal.Goal,
-            Current.Goal.DietType
-        );
+        return BMRCalculator.CalculateDailyNutrition(Current?.Weight, Current?.Goal);
     }
 
     private async Task NavigateToDay(int dayOffset)
@@ -146,17 +130,14 @@ public partial class DayTrackerViewModel : ObservableObject
             try
             {
                 await AddFoodToDay(preset, amount);
-                IsAddFoodDialogVisible = false;
+                HideAddFoodDialog();
             }
             catch (Exception ex)
             {
                 Log.Error(ex, "Failed to add food to the day");
             }
         };
-        dialogViewModel.OnCancel += () =>
-        {
-            IsAddFoodDialogVisible = false;
-        };
+        dialogViewModel.OnCancel += HideAddFoodDialog;
         IsAddFoodDialogVisible = true;
     }
 
@@ -216,9 +197,6 @@ public partial class DayTrackerViewModel : ObservableObject
         OnPropertyChanged(nameof(FatDisplay));
         OnPropertyChanged(nameof(CarbsDisplay));
         OnPropertyChanged(nameof(CaloriesForegroundColor));
-        OnPropertyChanged(nameof(ProteinForegroundColor));
-        OnPropertyChanged(nameof(FatForegroundColor));
-        OnPropertyChanged(nameof(CarbsForegroundColor));
     }
 
     [RelayCommand]
@@ -261,18 +239,7 @@ public partial class DayTrackerViewModel : ObservableObject
             }
             IsEditEatenFoodDialogVisible = false;
             EditEatenFoodDialogViewModel = null;
-            OnPropertyChanged(nameof(TotalCalories));
-            OnPropertyChanged(nameof(TotalProtein));
-            OnPropertyChanged(nameof(TotalFat));
-            OnPropertyChanged(nameof(TotalCarbs));
-            OnPropertyChanged(nameof(CaloriesDisplay));
-            OnPropertyChanged(nameof(ProteinDisplay));
-            OnPropertyChanged(nameof(FatDisplay));
-            OnPropertyChanged(nameof(CarbsDisplay));
-            OnPropertyChanged(nameof(CaloriesForegroundColor));
-            OnPropertyChanged(nameof(ProteinForegroundColor));
-            OnPropertyChanged(nameof(FatForegroundColor));
-            OnPropertyChanged(nameof(CarbsForegroundColor));
+            Update();
         };
         dialogViewModel.OnCancel += () =>
         {

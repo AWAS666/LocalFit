@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LocalFit.Lib.DataBase;
+using System;
 
 namespace LocalFit.Lib;
 
@@ -139,6 +140,23 @@ public static class BMRCalculator
 
         var heightM = heightCm / 100;
         return weightKg / (heightM * heightM);
+    }
+
+    public static NutritionResult CalculateDailyNutrition(WeightTracker? weight, FitnessGoal? goal)
+    {
+        if (weight == null || goal == null)
+        {
+            return new NutritionResult();
+        }
+
+        return CalculateDailyNutrition(
+            weight.Weight,
+            weight.Height,
+            weight.Age,
+            goal.Sex,
+            goal.FitLevel,
+            goal.Goal,
+            goal.DietType);
     }
 }
 

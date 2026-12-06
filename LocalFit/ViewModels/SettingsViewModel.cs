@@ -75,17 +75,7 @@ public partial class SettingsViewModel : ObservableObject
 
     private void CalculateNutrition()
     {
-        if (CurrentWeight == null || CurrentGoal == null) return;
-
-        var nutrition = BMRCalculator.CalculateDailyNutrition(
-            CurrentWeight.Weight,
-            CurrentWeight.Height,
-            CurrentWeight.Age,
-            CurrentGoal.Sex,
-            CurrentGoal.FitLevel,
-            CurrentGoal.Goal,
-            CurrentGoal.DietType
-        );
+        var nutrition = BMRCalculator.CalculateDailyNutrition(CurrentWeight, CurrentGoal);
 
         CalculatedCalories = nutrition.Calories;
         CalculatedProtein = nutrition.ProteinGrams;
