@@ -12,7 +12,6 @@ public class UserContext : DbContext
     public UserContext(string db = "database.db")
     {
         var local = Environment.SpecialFolder.LocalApplicationData;
-        string basedir = AppContext.BaseDirectory; // might have to use this on android?
         var folder = Path.Combine(Environment.GetFolderPath(local), "LocalFit");
         Directory.CreateDirectory(folder);
         DbPath = Path.Combine(folder, db);
@@ -35,7 +34,7 @@ public class UserContext : DbContext
 public class FoodPresets
 {
     public int Id { get; set; }
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     public decimal Calories { get; set; }
     public decimal Fat { get; set; }
     public decimal Protein { get; set; }

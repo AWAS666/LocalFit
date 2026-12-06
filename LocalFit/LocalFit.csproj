@@ -31,9 +31,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Update="Views\GoalSetupView.axaml.cs">
-      <DependentUpon>GoalSetupView.axaml</DependentUpon>
-    </Compile>
     <Compile Update="Views\DayTrackerView.axaml.cs">
       <DependentUpon>DayTrackerView.axaml</DependentUpon>
     </Compile>

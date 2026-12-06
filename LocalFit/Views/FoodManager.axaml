@@ -16,7 +16,7 @@
 		<TextBlock Text="{x:Static lang:Resources.FoodManager_Title}" FontSize="24" FontWeight="Bold" Margin="20,20,20,10" Grid.Row="0"/>
 		
 		<!-- Search -->
-		<TextBox Text="{Binding SearchText}" VerticalContentAlignment="Center" Watermark="{x:Static lang:Resources.FoodManager_SearchWatermark}" Grid.Row="1" Margin="20,0" Height="44"/>
+		<TextBox Text="{Binding SearchText}" VerticalContentAlignment="Center" PlaceholderText="{x:Static lang:Resources.FoodManager_SearchWatermark}" Grid.Row="1" Margin="20,0" Height="44"/>
 		
 		<!-- Food List -->
 		<ListBox ItemsSource="{Binding Foods}" Grid.Row="2" Margin="10" Background="Transparent">

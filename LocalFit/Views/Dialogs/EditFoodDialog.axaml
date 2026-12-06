@@ -14,7 +14,7 @@
             
             <StackPanel Spacing="5">
                 <TextBlock Text="{x:Static lang:Resources.EditFoodDialog_Name}"/>
-                <TextBox Text="{Binding Name}" Watermark="{x:Static lang:Resources.EditFoodDialog_NameWatermark}"/>
+                <TextBox Text="{Binding Name}" PlaceholderText="{x:Static lang:Resources.EditFoodDialog_NameWatermark}"/>
             </StackPanel>
             
             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">

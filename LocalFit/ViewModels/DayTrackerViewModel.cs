@@ -39,7 +39,7 @@ public partial class DayTrackerViewModel : ObservableObject
     public decimal TotalCarbs => Current?.TotalCarbs() ?? 0;
 
     [ObservableProperty]
-    private NutritionResult goalNutrition;
+    private NutritionResult goalNutrition = new();
 
     public string CaloriesDisplay => GetDisplay(TotalCalories, GoalNutrition.Calories, 0);
     public string ProteinDisplay => GetDisplay(TotalProtein, GoalNutrition.ProteinGrams, 1);
