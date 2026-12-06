@@ -27,7 +27,7 @@ public partial class EditEatenFoodDialogViewModel : DialogViewModel<FoodEaten>
 
     private bool CanSave()
     {
-        return Amount.HasValue;
+        return Amount is > 0;
     }
 
     [RelayCommand(CanExecute = nameof(CanSave))]

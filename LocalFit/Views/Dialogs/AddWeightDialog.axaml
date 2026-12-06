@@ -13,12 +13,12 @@
         
         <StackPanel Spacing="5">
             <TextBlock Text="{x:Static lang:Resources.AddWeightDialog_Weight}"/>
-            <NumericUpDown Value="{Binding Weight}" Minimum="0" Maximum="500" Increment="0.1" ShowButtonSpinner="False"/>
+            <NumericUpDown Value="{Binding Weight}" Minimum="1" Maximum="500" Increment="0.1" ShowButtonSpinner="False"/>
         </StackPanel>
         
         <StackPanel Spacing="5">
             <TextBlock Text="{x:Static lang:Resources.AddWeightDialog_Height}"/>
-            <NumericUpDown Value="{Binding Height}" Minimum="0" Maximum="300" Increment="1" ShowButtonSpinner="False"/>
+            <NumericUpDown Value="{Binding Height}" Minimum="1" Maximum="300" Increment="1" ShowButtonSpinner="False"/>
         </StackPanel>
         
         <StackPanel Spacing="5">

@@ -11,6 +11,10 @@ namespace LocalFit.Lib;
 /// </summary>
 public static class BMRCalculator
 {
+    private const decimal CaloriesPerGramProtein = 4;
+    private const decimal CaloriesPerGramCarbs = 4;
+    private const decimal CaloriesPerGramFat = 9;
+
     private static decimal CalculateBmr(decimal weightKg, decimal heightCm, int age, Sex sex)
     {
         return sex == Sex.Male
@@ -72,7 +76,7 @@ public static class BMRCalculator
 
         // Base protein calculation
         var baseProteinGrams = weightKg * GetProteinPerKg(fitnessLevel);
-        var baseProteinCalories = baseProteinGrams * 4;
+        var baseProteinCalories = baseProteinGrams * CaloriesPerGramProtein;
 
         // Adjust macros based on diet type
         decimal proteinCalories, fatCalories, carbsCalories;
@@ -83,14 +87,14 @@ public static class BMRCalculator
                 // Balanced: 25% fat, protein based on fitness level, rest carbs
                 fatCalories = targetCalories * 0.25m;
                 proteinCalories = baseProteinCalories;
-                carbsCalories = targetCalories - proteinCalories - fatCalories;
+                carbsCalories = Math.Max(0, targetCalories - proteinCalories - fatCalories);
                 break;
                 
             case DietType.LowFat:
                 // LowFat: 15% fat, maintain protein, increase carbs
                 fatCalories = targetCalories * 0.15m;
                 proteinCalories = baseProteinCalories;
-                carbsCalories = targetCalories - proteinCalories - fatCalories;
+                carbsCalories = Math.Max(0, targetCalories - proteinCalories - fatCalories);
                 break;
                 
             case DietType.LowCarb:
@@ -98,28 +102,27 @@ public static class BMRCalculator
                 carbsCalories = targetCalories * 0.10m;
                 // Increase protein by 20% for low carb
                 proteinCalories = baseProteinCalories * 1.2m;
-                fatCalories = targetCalories - proteinCalories - carbsCalories;
+                fatCalories = Math.Max(0, targetCalories - proteinCalories - carbsCalories);
                 break;
                 
             case DietType.HighProtein:
                 // HighProtein: increase protein by 30%, reduce fat slightly, adjust carbs
                 proteinCalories = baseProteinCalories * 1.3m;
                 fatCalories = targetCalories * 0.20m;
-                carbsCalories = targetCalories - proteinCalories - fatCalories;
+                carbsCalories = Math.Max(0, targetCalories - proteinCalories - fatCalories);
                 break;
                 
             default:
                 // Default to balanced
                 fatCalories = targetCalories * 0.25m;
                 proteinCalories = baseProteinCalories;
-                carbsCalories = targetCalories - proteinCalories - fatCalories;
+                carbsCalories = Math.Max(0, targetCalories - proteinCalories - fatCalories);
                 break;
         }
 
-        // Convert to grams
-        var proteinGrams = proteinCalories / 4;
-        var fatGrams = fatCalories / 9;
-        var carbsGrams = carbsCalories / 4;
+        var proteinGrams = proteinCalories / CaloriesPerGramProtein;
+        var fatGrams = fatCalories / CaloriesPerGramFat;
+        var carbsGrams = carbsCalories / CaloriesPerGramCarbs;
 
         return new NutritionResult
         {
@@ -132,6 +135,11 @@ public static class BMRCalculator
 
     public static decimal BMI(decimal weightKg, decimal heightCm)
     {
+        if (heightCm <= 0)
+        {
+            return 0;
+        }
+
         var heightM = heightCm / 100;
         return weightKg / (heightM * heightM);
     }

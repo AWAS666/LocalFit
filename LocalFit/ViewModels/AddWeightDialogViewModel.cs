@@ -33,7 +33,10 @@ public partial class AddWeightDialogViewModel : DialogViewModel<WeightTracker>
         {
             Weight = latest.Weight;
             Height = latest.Height;
-            BirthDate = new DateTimeOffset(latest.BirthDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+            if (latest.BirthDate != DateOnly.MinValue)
+            {
+                BirthDate = new DateTimeOffset(latest.BirthDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+            }
         }
     }
 
