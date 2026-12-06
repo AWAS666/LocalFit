@@ -50,8 +50,11 @@ public partial class FoodManagerViewModel : ObservableObject
     }
 
 
+    public int PageDisplay => Page + 1;
+
     partial void OnPageChanged(int value)
     {
+        OnPropertyChanged(nameof(PageDisplay));
         FilterFoods();
     }
 
@@ -68,16 +71,21 @@ public partial class FoodManagerViewModel : ObservableObject
         FilterFoods();
     }
 
-    private void FilterFoods()
+    private List<FoodPresets> MatchingFoods()
     {
-        var filtered = allFoods;
-        
-        if (!string.IsNullOrWhiteSpace(SearchText))
+        if (string.IsNullOrWhiteSpace(SearchText))
         {
-            filtered = filtered.Where(f => f.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase)).ToList();
+            return allFoods;
         }
 
-        var paginated = filtered.Skip(Page * size).Take(size).ToList();
+        return allFoods
+            .Where(f => f.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    private void FilterFoods()
+    {
+        var paginated = MatchingFoods().Skip(Page * size).Take(size).ToList();
         Foods = new ObservableCollection<FoodPresets>(paginated);
     }
 
@@ -148,7 +156,7 @@ public partial class FoodManagerViewModel : ObservableObject
         }
         else if (offset > 0)
         {
-            var totalPages = (int)Math.Ceiling((double)allFoods.Count / size);
+            var totalPages = (int)Math.Ceiling((double)MatchingFoods().Count / size);
             if (Page < totalPages - 1)
             {
                 Page++;

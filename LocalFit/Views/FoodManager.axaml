@@ -80,7 +80,7 @@
 				<Button Command="{Binding PreviousPageCommand}" Grid.Column="0" Width="44" Height="44" Background="Transparent">
 					<LucideIcon Kind="ChevronLeft" Size="24"/>
 				</Button>
-				<TextBlock Text="{Binding Page}" VerticalAlignment="Center" Grid.Column="1" Margin="15,0" FontSize="16" FontWeight="SemiBold"/>
+				<TextBlock Text="{Binding PageDisplay}" VerticalAlignment="Center" Grid.Column="1" Margin="15,0" FontSize="16" FontWeight="SemiBold"/>
 				<Button Command="{Binding NextPageCommand}" Grid.Column="2" Width="44" Height="44" Background="Transparent">
 					<LucideIcon Kind="ChevronRight" Size="24"/>
 				</Button>

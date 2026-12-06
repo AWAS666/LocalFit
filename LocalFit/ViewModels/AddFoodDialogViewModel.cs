@@ -151,7 +151,8 @@ public partial class AddFoodDialogViewModel : DialogViewModel
             try
             {
                 await LoadFoods();
-                SelectedFood = preset;
+                SearchText = string.Empty;
+                SelectedFood = FilteredFoods.FirstOrDefault(f => f.Id == preset.Id);
                 IsEditFoodDialogVisible = false;
                 EditFoodDialogViewModel = null;
             }
