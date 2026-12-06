@@ -47,4 +47,9 @@ public static class UserContextExtensions
     {
         return await db.GetActiveFoodPresets(orderByUseCount).ToListAsync();
     }
+
+    public static async Task<List<FoodPresets>> GetDeletedFoodPresetsAsync(this UserContext db)
+    {
+        return await db.FoodPresets.Where(f => f.IsDeleted).OrderBy(f => f.Name).ToListAsync();
+    }
 }

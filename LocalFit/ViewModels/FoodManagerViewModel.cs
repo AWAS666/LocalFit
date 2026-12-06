@@ -26,6 +26,9 @@ public partial class FoodManagerViewModel : ObservableObject
     private string searchText = string.Empty;
 
     [ObservableProperty]
+    private bool showDeleted;
+
+    [ObservableProperty]
     private bool isEditFoodDialogVisible;
 
     [ObservableProperty]
@@ -65,6 +68,12 @@ public partial class FoodManagerViewModel : ObservableObject
         FilterFoods();
     }
 
+    partial void OnShowDeletedChanged(bool value)
+    {
+        Page = 0;
+        _ = LoadFoodsSafe();
+    }
+
     partial void OnSearchTextChanged(string value)
     {
         Page = 0;
@@ -74,7 +83,9 @@ public partial class FoodManagerViewModel : ObservableObject
     private async Task LoadFoods()
     {
         using var db = new UserContext();
-        allFoods = await db.GetActiveFoodPresetsAsync(orderByUseCount: false);
+        allFoods = ShowDeleted
+            ? await db.GetDeletedFoodPresetsAsync()
+            : await db.GetActiveFoodPresetsAsync(orderByUseCount: false);
         FilterFoods();
     }
 
@@ -168,6 +179,33 @@ public partial class FoodManagerViewModel : ObservableObject
         catch (Exception ex)
         {
             Log.Error(ex, "Confirmed action failed");
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleDeleted()
+    {
+        ShowDeleted = !ShowDeleted;
+    }
+
+    [RelayCommand]
+    private async Task Restore(FoodPresets preset)
+    {
+        try
+        {
+            using var db = new UserContext();
+            var presetEntity = await db.FoodPresets.FindAsync(preset.Id);
+            if (presetEntity != null)
+            {
+                presetEntity.IsDeleted = false;
+                presetEntity.Updated = DateTime.UtcNow;
+                await db.SaveChangesAsync();
+            }
+            await LoadFoods();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Failed to restore food preset");
         }
     }
 
