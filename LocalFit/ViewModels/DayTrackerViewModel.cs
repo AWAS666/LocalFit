@@ -182,7 +182,15 @@ public partial class DayTrackerViewModel : ObservableObject
         var foodEaten = new FoodEaten
         {
             Preset = presetEntity,
-            Amount = amount
+            PresetId = presetEntity.Id,
+            DayTrackerDate = Current.Date,
+            Amount = amount,
+            Unit = presetEntity.Unit,
+            BaseCalories = presetEntity.Calories,
+            BaseProtein = presetEntity.Protein,
+            BaseFat = presetEntity.Fat,
+            BaseCarbs = presetEntity.Carbs,
+            BaseSugar = presetEntity.Sugar
         };
         Current!.FoodsEaten.Add(foodEaten);
         db.Day.Update(Current);

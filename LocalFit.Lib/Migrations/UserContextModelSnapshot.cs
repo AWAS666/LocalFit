@@ -15,7 +15,7 @@ namespace LocalFit.Lib.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.1");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("LocalFit.Lib.DataBase.DayTracker", b =>
                 {
@@ -75,6 +75,21 @@ namespace LocalFit.Lib.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("BaseCalories")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("BaseCarbs")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("BaseFat")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("BaseProtein")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("BaseSugar")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("TEXT");
 
@@ -82,6 +97,9 @@ namespace LocalFit.Lib.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("PresetId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Unit")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("Updated")

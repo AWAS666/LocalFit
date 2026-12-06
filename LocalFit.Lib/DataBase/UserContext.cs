@@ -55,13 +55,25 @@ public class FoodEaten
 {
     public int Id { get; set; }
     public decimal Amount { get; set; }
-    public FoodPresets Preset { get; set; }
-    public decimal Calories { get => Preset.Calories * DayTracker.GetMultiplier(Preset.Unit, Amount); }
+    public int PresetId { get; set; }
+    public FoodPresets Preset { get; set; } = null!;
+    public DateOnly? DayTrackerDate { get; set; }
+    public FoodUnit Unit { get; set; }
+    public decimal BaseCalories { get; set; }
+    public decimal BaseProtein { get; set; }
+    public decimal BaseFat { get; set; }
+    public decimal BaseCarbs { get; set; }
+    public decimal BaseSugar { get; set; }
+    public decimal Calories => BaseCalories * DayTracker.GetMultiplier(Unit, Amount);
+    public decimal Protein => BaseProtein * DayTracker.GetMultiplier(Unit, Amount);
+    public decimal Fat => BaseFat * DayTracker.GetMultiplier(Unit, Amount);
+    public decimal Carbs => BaseCarbs * DayTracker.GetMultiplier(Unit, Amount);
+    public decimal Sugar => BaseSugar * DayTracker.GetMultiplier(Unit, Amount);
     public DateTime Created { get; set; } = DateTime.UtcNow;
     public DateTime Updated { get; set; } = DateTime.UtcNow;
 
-    public string AmountDisplay => Preset.Unit == FoodUnit.Gram100 
-        ? $"{Amount:F0}g" 
+    public string AmountDisplay => Unit == FoodUnit.Gram100
+        ? $"{Amount:F0}g"
         : $"{Amount:F0} piece{(Amount == 1 ? "" : "s")}";
 }
 public enum FoodUnit
@@ -110,26 +122,11 @@ public class DayTracker
     public FitnessGoal? Goal { get; set; }
     public WeightTracker? Weight { get; set; }
 
-    public decimal TotalCalories()
-    {
-        return FoodsEaten.Sum(x => x.Preset.Calories * GetMultiplier(x.Preset.Unit, x.Amount));
-    }
-    public decimal TotalFat()
-    {
-        return FoodsEaten.Sum(x => x.Preset.Fat * GetMultiplier(x.Preset.Unit, x.Amount));
-    }
-    public decimal TotalProtein()
-    {
-        return FoodsEaten.Sum(x => x.Preset.Protein * GetMultiplier(x.Preset.Unit, x.Amount));
-    }
-    public decimal TotalCarbs()
-    {
-        return FoodsEaten.Sum(x => x.Preset.Carbs * GetMultiplier(x.Preset.Unit, x.Amount));
-    }
-    public decimal TotalSugar()
-    {
-        return FoodsEaten.Sum(x => x.Preset.Sugar * GetMultiplier(x.Preset.Unit, x.Amount));
-    }
+    public decimal TotalCalories() => FoodsEaten.Sum(x => x.Calories);
+    public decimal TotalFat() => FoodsEaten.Sum(x => x.Fat);
+    public decimal TotalProtein() => FoodsEaten.Sum(x => x.Protein);
+    public decimal TotalCarbs() => FoodsEaten.Sum(x => x.Carbs);
+    public decimal TotalSugar() => FoodsEaten.Sum(x => x.Sugar);
 
     public static decimal GetMultiplier(FoodUnit unit, decimal amount)
     {
