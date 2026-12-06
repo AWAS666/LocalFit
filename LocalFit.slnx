@@ -11,6 +11,7 @@
   <Project Path="LocalFit.iOS/LocalFit.iOS.csproj">
     <Deploy />
   </Project>
+  <Project Path="LocalFit.Lib.Tests/LocalFit.Lib.Tests.csproj" />
   <Project Path="LocalFit.Lib/LocalFit.Lib.csproj" Id="4e1a5d01-5700-4257-a54f-9bbbf324b2f7" />
   <Project Path="LocalFit/LocalFit.csproj" />
 </Solution>
