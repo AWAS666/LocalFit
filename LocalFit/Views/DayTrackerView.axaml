@@ -58,8 +58,7 @@
 		</Grid>
 		
 		<!-- Foods Eaten List -->
-		<ScrollViewer Grid.Row="2" Margin="10">
-			<ListBox ItemsSource="{Binding Eaten}" Background="Transparent">
+		<ListBox ItemsSource="{Binding Eaten}" Background="Transparent" Grid.Row="2" Margin="10">
 				<ListBox.ItemTemplate>
 					<DataTemplate>
 						<Grid ColumnDefinitions="*,Auto,Auto">
@@ -96,8 +95,7 @@
 						</Grid>
 					</DataTemplate>
 				</ListBox.ItemTemplate>
-			</ListBox>
-		</ScrollViewer>
+		</ListBox>
 		
 		<!-- Add Food Button -->
 		<Grid ColumnDefinitions="*,Auto,*" Margin="20,10" Grid.Row="3">
