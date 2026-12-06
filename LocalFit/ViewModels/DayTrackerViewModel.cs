@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LocalFit.Lang;
 using LocalFit.Lib;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
@@ -99,6 +100,12 @@ public partial class DayTrackerViewModel : ObservableObject
 
     [ObservableProperty]
     private EditEatenFoodDialogViewModel? editEatenFoodDialogViewModel;
+
+    [ObservableProperty]
+    private bool isConfirmDialogVisible;
+
+    [ObservableProperty]
+    private ConfirmDialogViewModel? confirmDialogViewModel;
 
 
     private NutritionResult CalculateGoalNutrition()
@@ -234,8 +241,44 @@ public partial class DayTrackerViewModel : ObservableObject
         OnPropertyChanged(nameof(CaloriesForegroundColor));
     }
 
+    private void ShowConfirm(string message, Func<Task> onConfirmed)
+    {
+        var dialog = new ConfirmDialogViewModel { Message = message };
+        dialog.OnSaved += confirmed =>
+        {
+            HideConfirm();
+            _ = RunConfirmed(onConfirmed);
+        };
+        dialog.OnCancel += HideConfirm;
+        ConfirmDialogViewModel = dialog;
+        IsConfirmDialogVisible = true;
+    }
+
+    private void HideConfirm()
+    {
+        IsConfirmDialogVisible = false;
+        ConfirmDialogViewModel = null;
+    }
+
+    private async Task RunConfirmed(Func<Task> onConfirmed)
+    {
+        try
+        {
+            await onConfirmed();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Confirmed action failed");
+        }
+    }
+
     [RelayCommand]
-    private async Task RemoveFood(FoodEaten food)
+    private void RemoveFood(FoodEaten food)
+    {
+        ShowConfirm(Prompt("Confirm_Food"), () => DeleteFood(food));
+    }
+
+    private async Task DeleteFood(FoodEaten food)
     {
         using var db = new UserContext();
         var entry = await db.FoodEaten.FindAsync(food.Id);
@@ -248,6 +291,11 @@ public partial class DayTrackerViewModel : ObservableObject
         Current.FoodsEaten.Remove(food);
         Eaten.Remove(food);
         Update();
+    }
+
+    private static string Prompt(string key)
+    {
+        return Resources.ResourceManager.GetString(key, Resources.Culture) ?? key;
     }
 
     [RelayCommand]

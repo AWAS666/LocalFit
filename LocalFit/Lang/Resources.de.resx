@@ -420,4 +420,13 @@
 	<data name="FoodUnit_Pieces" xml:space="preserve">
 		<value>Stücke</value>
 	</data>
+	<data name="Confirm_Food" xml:space="preserve">
+		<value>Dieses Lebensmittel vom Tag entfernen?</value>
+	</data>
+	<data name="Confirm_Preset" xml:space="preserve">
+		<value>Dieses Lebensmittel löschen?</value>
+	</data>
+	<data name="Confirm_Weight" xml:space="preserve">
+		<value>Diesen Gewichtseintrag löschen?</value>
+	</data>
 </root>

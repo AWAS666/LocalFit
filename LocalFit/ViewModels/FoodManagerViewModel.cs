@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LocalFit.Lang;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -29,6 +30,12 @@ public partial class FoodManagerViewModel : ObservableObject
 
     [ObservableProperty]
     private EditFoodDialogViewModel? editFoodDialogViewModel;
+
+    [ObservableProperty]
+    private bool isConfirmDialogVisible;
+
+    [ObservableProperty]
+    private ConfirmDialogViewModel? confirmDialogViewModel;
 
     private List<FoodPresets> allFoods = new();
 
@@ -133,8 +140,44 @@ public partial class FoodManagerViewModel : ObservableObject
         EditFoodDialogViewModel = null;
     }
 
+    private void ShowConfirm(string message, Func<Task> onConfirmed)
+    {
+        var dialog = new ConfirmDialogViewModel { Message = message };
+        dialog.OnSaved += confirmed =>
+        {
+            HideConfirm();
+            _ = RunConfirmed(onConfirmed);
+        };
+        dialog.OnCancel += HideConfirm;
+        ConfirmDialogViewModel = dialog;
+        IsConfirmDialogVisible = true;
+    }
+
+    private void HideConfirm()
+    {
+        IsConfirmDialogVisible = false;
+        ConfirmDialogViewModel = null;
+    }
+
+    private async Task RunConfirmed(Func<Task> onConfirmed)
+    {
+        try
+        {
+            await onConfirmed();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Confirmed action failed");
+        }
+    }
+
     [RelayCommand]
-    private async Task Remove(FoodPresets preset)
+    private void Remove(FoodPresets preset)
+    {
+        ShowConfirm(Prompt("Confirm_Preset"), () => DeletePreset(preset));
+    }
+
+    private async Task DeletePreset(FoodPresets preset)
     {
         using var db = new UserContext();
         var presetEntity = await db.FoodPresets.FindAsync(preset.Id);
@@ -142,10 +185,14 @@ public partial class FoodManagerViewModel : ObservableObject
         {
             presetEntity.IsDeleted = true;
             presetEntity.Updated = DateTime.UtcNow;
-            db.FoodPresets.Update(presetEntity);
             await db.SaveChangesAsync();
         }
         await LoadFoods();
+    }
+
+    private static string Prompt(string key)
+    {
+        return Resources.ResourceManager.GetString(key, Resources.Culture) ?? key;
     }
 
     private void ChangePage(int offset)

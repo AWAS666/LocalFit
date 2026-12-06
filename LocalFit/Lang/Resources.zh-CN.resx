@@ -420,4 +420,13 @@
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>高蛋白</value>
 	</data>
+	<data name="Confirm_Food" xml:space="preserve">
+		<value>从这一天移除这个食物？</value>
+	</data>
+	<data name="Confirm_Preset" xml:space="preserve">
+		<value>删除这个食物？</value>
+	</data>
+	<data name="Confirm_Weight" xml:space="preserve">
+		<value>删除这条体重记录？</value>
+	</data>
 </root>

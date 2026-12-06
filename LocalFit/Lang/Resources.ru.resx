@@ -420,4 +420,13 @@
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>Высокобелковая</value>
 	</data>
+	<data name="Confirm_Food" xml:space="preserve">
+		<value>Убрать эту еду из дня?</value>
+	</data>
+	<data name="Confirm_Preset" xml:space="preserve">
+		<value>Удалить этот продукт?</value>
+	</data>
+	<data name="Confirm_Weight" xml:space="preserve">
+		<value>Удалить эту запись веса?</value>
+	</data>
 </root>

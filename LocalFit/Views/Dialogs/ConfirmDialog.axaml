@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="using:LocalFit.ViewModels"
+			 xmlns:lucide="using:Lucide.Avalonia"
+			 x:Class="LocalFit.Views.Dialogs.ConfirmDialog"
+			 x:DataType="vm:ConfirmDialogViewModel">
+	<StackPanel Margin="20" Spacing="20">
+		<TextBlock Text="{Binding Message}" FontSize="18" TextWrapping="Wrap"/>
+		<Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+			<Button Command="{Binding CancelCommand}" Grid.Column="0" MinWidth="100" Height="44" Width="56">
+				<LucideIcon Kind="X" Size="24"/>
+			</Button>
+			<Button Command="{Binding ConfirmCommand}" Grid.Column="1" Classes="SaveButton" MinWidth="100" Height="44" Width="56" HorizontalAlignment="Right">
+				<LucideIcon Kind="Check" Size="24"/>
+			</Button>
+		</Grid>
+	</StackPanel>
+</UserControl>

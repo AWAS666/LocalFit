@@ -420,4 +420,13 @@
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>Alta em Proteína</value>
 	</data>
+	<data name="Confirm_Food" xml:space="preserve">
+		<value>Remover este alimento do dia?</value>
+	</data>
+	<data name="Confirm_Preset" xml:space="preserve">
+		<value>Excluir este alimento?</value>
+	</data>
+	<data name="Confirm_Weight" xml:space="preserve">
+		<value>Excluir este registro de peso?</value>
+	</data>
 </root>

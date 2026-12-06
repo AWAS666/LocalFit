@@ -241,6 +241,33 @@ namespace LocalFit.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove this food from the day?.
+        /// </summary>
+        public static string Confirm_Food {
+            get {
+                return ResourceManager.GetString("Confirm_Food", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this food?.
+        /// </summary>
+        public static string Confirm_Preset {
+            get {
+                return ResourceManager.GetString("Confirm_Preset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete this weight entry?.
+        /// </summary>
+        public static string Confirm_Weight {
+            get {
+                return ResourceManager.GetString("Confirm_Weight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calories (kcal).
         /// </summary>
         public static string DayTracker_Calories {
