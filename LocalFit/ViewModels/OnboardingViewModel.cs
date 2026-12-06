@@ -1,14 +1,16 @@
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LocalFit.Lib.DataBase;
 using System;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace LocalFit.ViewModels;
 
 public partial class OnboardingViewModel : ObservableObject
 {
+    private const int CompletionDelayMilliseconds = 2000;
+
     private readonly MainViewModel mainViewModel;
 
     [ObservableProperty]
@@ -135,11 +137,9 @@ public partial class OnboardingViewModel : ObservableObject
         else
         {
             CurrentStep = 3;
-            // Auto-complete after a short delay to show completion message
-            Task.Delay(2000).ContinueWith(_ =>
-            {
-                mainViewModel.ChangeView(new DayTrackerViewModel(mainViewModel));
-            });
+            DispatcherTimer.RunOnce(
+                () => mainViewModel.ChangeView(new DayTrackerViewModel(mainViewModel)),
+                TimeSpan.FromMilliseconds(CompletionDelayMilliseconds));
         }
     }
 }
