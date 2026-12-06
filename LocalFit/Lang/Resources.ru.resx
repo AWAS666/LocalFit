@@ -429,4 +429,13 @@
 	<data name="Confirm_Weight" xml:space="preserve">
 		<value>Удалить эту запись веса?</value>
 	</data>
+	<data name="Empty_Day" xml:space="preserve">
+		<value>На этот день ничего не записано</value>
+	</data>
+	<data name="Empty_Foods" xml:space="preserve">
+		<value>Пока нет продуктов</value>
+	</data>
+	<data name="Empty_Weights" xml:space="preserve">
+		<value>Пока нет записей веса</value>
+	</data>
 </root>

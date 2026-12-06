@@ -58,6 +58,14 @@ public partial class DayTrackerViewModel : ObservableObject
     [ObservableProperty]
     private ObservableCollection<FoodEaten> eaten = new();
 
+    public bool IsFoodListEmpty => Eaten.Count == 0;
+
+    partial void OnEatenChanged(ObservableCollection<FoodEaten> value)
+    {
+        value.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IsFoodListEmpty));
+        OnPropertyChanged(nameof(IsFoodListEmpty));
+    }
+
     [ObservableProperty]
     private bool isAddFoodDialogVisible;
 

@@ -22,6 +22,13 @@ public partial class FoodManagerViewModel : ObservableObject
     [ObservableProperty]
     private ObservableCollection<FoodPresets> foods = new();
 
+    public bool IsFoodListEmpty => Foods.Count == 0;
+
+    partial void OnFoodsChanged(ObservableCollection<FoodPresets> value)
+    {
+        OnPropertyChanged(nameof(IsFoodListEmpty));
+    }
+
     [ObservableProperty]
     private string searchText = string.Empty;
 

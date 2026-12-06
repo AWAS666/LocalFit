@@ -448,6 +448,33 @@ namespace LocalFit.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nothing logged for this day.
+        /// </summary>
+        public static string Empty_Day {
+            get {
+                return ResourceManager.GetString("Empty_Day", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No foods yet.
+        /// </summary>
+        public static string Empty_Foods {
+            get {
+                return ResourceManager.GetString("Empty_Foods", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No weight entries yet.
+        /// </summary>
+        public static string Empty_Weights {
+            get {
+                return ResourceManager.GetString("Empty_Weights", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to intense exercise 6-7 times a week.
         /// </summary>
         public static string FitnessLevel_Athlete {

@@ -19,6 +19,13 @@ public partial class WeightTrackerViewModel : ObservableObject
     [ObservableProperty]
     private ObservableCollection<WeightTracker> weightHistory = new();
 
+    public bool IsHistoryEmpty => WeightHistory.Count == 0;
+
+    partial void OnWeightHistoryChanged(ObservableCollection<WeightTracker> value)
+    {
+        OnPropertyChanged(nameof(IsHistoryEmpty));
+    }
+
     [ObservableProperty]
     private bool isAddWeightDialogVisible;
 

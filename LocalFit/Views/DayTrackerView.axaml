@@ -73,7 +73,8 @@
 		</Grid>
 		
 		<!-- Foods Eaten List -->
-		<ListBox ItemsSource="{Binding Eaten}" Background="Transparent" Grid.Row="2" Margin="10">
+		<Grid Grid.Row="2">
+		<ListBox ItemsSource="{Binding Eaten}" Background="Transparent" Margin="10">
 				<ListBox.ItemTemplate>
 					<DataTemplate>
 						<Grid ColumnDefinitions="*,Auto,Auto">
@@ -111,6 +112,16 @@
 					</DataTemplate>
 				</ListBox.ItemTemplate>
 		</ListBox>
+		<TextBlock Text="{x:Static lang:Resources.Empty_Day}"
+				   IsVisible="{Binding IsFoodListEmpty}"
+				   HorizontalAlignment="Center"
+				   VerticalAlignment="Center"
+				   TextAlignment="Center"
+				   TextWrapping="Wrap"
+				   FontSize="16"
+				   Opacity="0.7"
+				   Margin="20"/>
+		</Grid>
 		
 		<!-- Add Food Button -->
 		<Grid ColumnDefinitions="*,Auto,*" Margin="20,10" Grid.Row="3">

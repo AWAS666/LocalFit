@@ -488,4 +488,13 @@
 	<data name="Confirm_Weight" xml:space="preserve">
 		<value>Delete this weight entry?</value>
 	</data>
+	<data name="Empty_Day" xml:space="preserve">
+		<value>Nothing logged for this day</value>
+	</data>
+	<data name="Empty_Foods" xml:space="preserve">
+		<value>No foods yet</value>
+	</data>
+	<data name="Empty_Weights" xml:space="preserve">
+		<value>No weight entries yet</value>
+	</data>
 </root>

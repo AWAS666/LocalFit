@@ -429,4 +429,13 @@
 	<data name="Confirm_Weight" xml:space="preserve">
 		<value>Diesen Gewichtseintrag löschen?</value>
 	</data>
+	<data name="Empty_Day" xml:space="preserve">
+		<value>Für diesen Tag ist nichts eingetragen</value>
+	</data>
+	<data name="Empty_Foods" xml:space="preserve">
+		<value>Noch keine Lebensmittel</value>
+	</data>
+	<data name="Empty_Weights" xml:space="preserve">
+		<value>Noch keine Gewichtseinträge</value>
+	</data>
 </root>
