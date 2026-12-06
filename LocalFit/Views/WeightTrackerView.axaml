@@ -36,7 +36,7 @@
 					<ListBox.ItemTemplate>
 						<DataTemplate>
 							<Border BorderBrush="#222222" BorderThickness="0,0,0,1" Padding="15">
-								<Grid ColumnDefinitions="*,Auto">
+								<Grid ColumnDefinitions="*,Auto,Auto">
 									<StackPanel>
 										<TextBlock FontSize="18" FontWeight="SemiBold">
 											<Run Text="{Binding Weight, StringFormat='{}{0:F1} '}"/>
@@ -54,6 +54,18 @@
 										<Run Text="{Binding Height, StringFormat='{}{0:F0} '}"/>
 										<Run Text="{x:Static lang:Resources.WeightTracker_Cm}"/>
 									</TextBlock>
+									<StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+										<Button Command="{Binding $parent[UserControl].DataContext.ShowEditWeightDialogCommand}"
+												CommandParameter="{Binding}"
+												Background="Transparent">
+											<LucideIcon Kind="Pencil" Size="20"/>
+										</Button>
+										<Button Command="{Binding $parent[UserControl].DataContext.RemoveWeightCommand}"
+												CommandParameter="{Binding}"
+												Background="Transparent">
+											<LucideIcon Kind="Trash" Size="20"/>
+										</Button>
+									</StackPanel>
 								</Grid>
 							</Border>
 						</DataTemplate>
@@ -90,6 +102,20 @@
 					VerticalAlignment="Center"
 					HorizontalAlignment="Center">
 				<local:AddWeightDialog DataContext="{Binding AddWeightDialogViewModel}"/>
+			</Border>
+		</Grid>
+		<Grid IsVisible="{Binding IsConfirmDialogVisible}" ZIndex="110" Grid.Row="0" Grid.RowSpan="3">
+			<Rectangle Fill="#80000000" Opacity="0.7"/>
+			<Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+					CornerRadius="8"
+					BorderBrush="#222222"
+					BorderThickness="2"
+					Padding="0"
+					Width="400"
+					MaxHeight="350"
+					VerticalAlignment="Center"
+					HorizontalAlignment="Center">
+				<local:ConfirmDialog DataContext="{Binding ConfirmDialogViewModel}"/>
 			</Border>
 		</Grid>
 	</Grid>

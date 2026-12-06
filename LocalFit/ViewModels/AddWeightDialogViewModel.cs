@@ -20,9 +20,23 @@ public partial class AddWeightDialogViewModel : DialogViewModel<WeightTracker>
     [ObservableProperty]
     private string? note;
 
+    private readonly int? entryId;
+
     public AddWeightDialogViewModel()
     {
         LoadLatestWeight();
+    }
+
+    public AddWeightDialogViewModel(WeightTracker entry)
+    {
+        entryId = entry.Id;
+        Weight = entry.Weight;
+        Height = entry.Height;
+        Note = entry.Note;
+        if (entry.BirthDate != DateOnly.MinValue)
+        {
+            BirthDate = new DateTimeOffset(entry.BirthDate.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+        }
     }
 
     private void LoadLatestWeight()
@@ -49,14 +63,35 @@ public partial class AddWeightDialogViewModel : DialogViewModel<WeightTracker>
     private async Task Save()
     {
         using var db = new UserContext();
-        var entry = new WeightTracker
+        WeightTracker entry;
+        if (entryId is int id)
         {
-            Weight = Weight!.Value,
-            Height = Height!.Value,
-            BirthDate = DateOnly.FromDateTime(BirthDate.DateTime),
-            Note = Note
-        };
-        db.Weight.Add(entry);
+            var existing = await db.Weight.FindAsync(id);
+            if (existing == null)
+            {
+                Cancel();
+                return;
+            }
+
+            existing.Weight = Weight!.Value;
+            existing.Height = Height!.Value;
+            existing.BirthDate = DateOnly.FromDateTime(BirthDate.DateTime);
+            existing.Note = Note;
+            existing.Updated = DateTime.UtcNow;
+            entry = existing;
+        }
+        else
+        {
+            entry = new WeightTracker
+            {
+                Weight = Weight!.Value,
+                Height = Height!.Value,
+                BirthDate = DateOnly.FromDateTime(BirthDate.DateTime),
+                Note = Note
+            };
+            db.Weight.Add(entry);
+        }
+
         await db.SaveChangesAsync();
         InvokeSaved(entry);
     }
