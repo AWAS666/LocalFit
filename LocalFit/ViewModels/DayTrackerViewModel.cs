@@ -21,10 +21,37 @@ public partial class DayTrackerViewModel : ObservableObject
     [ObservableProperty]
     private DayTracker current;
 
+    public bool IsViewingToday => Current?.Date == DateOnly.FromDateTime(DateTime.Now);
+
     partial void OnCurrentChanged(DayTracker value)
     {
+        suppressCalendarChange = true;
+        SelectedCalendarDate = value.Date.ToDateTime(TimeOnly.MinValue);
+        suppressCalendarChange = false;
+        OnPropertyChanged(nameof(IsViewingToday));
         GoalNutrition = CalculateGoalNutrition();
         Update();
+    }
+
+    [ObservableProperty]
+    private DateTime? selectedCalendarDate;
+
+    private bool suppressCalendarChange;
+
+    partial void OnSelectedCalendarDateChanged(DateTime? value)
+    {
+        if (suppressCalendarChange || value == null || Current == null)
+        {
+            return;
+        }
+
+        var date = DateOnly.FromDateTime(value.Value);
+        if (Current.Date == date)
+        {
+            return;
+        }
+
+        _ = NavigateToDate(date);
     }
 
     [ObservableProperty]
@@ -77,10 +104,14 @@ public partial class DayTrackerViewModel : ObservableObject
         return BMRCalculator.CalculateDailyNutrition(Current?.Weight, Current?.Goal);
     }
 
-    private async Task NavigateToDay(int dayOffset)
+    private Task NavigateToDay(int dayOffset)
+    {
+        return NavigateToDate(Current.Date.AddDays(dayOffset));
+    }
+
+    private async Task NavigateToDate(DateOnly targetDate)
     {
         using var db = new UserContext();
-        var targetDate = Current!.Date.AddDays(dayOffset);
         var day = await db.Day.Include(x => x.FoodsEaten)
             .ThenInclude(x => x.Preset)
             .Include(x => x.Goal)
@@ -225,6 +256,12 @@ public partial class DayTrackerViewModel : ObservableObject
     private async Task NextDay()
     {
         await NavigateToDay(1);
+    }
+
+    [RelayCommand]
+    private Task GoToToday()
+    {
+        return NavigateToDate(DateOnly.FromDateTime(DateTime.Now));
     }
 
     private void SetupEditEatenFoodDialog(EditEatenFoodDialogViewModel dialogViewModel)

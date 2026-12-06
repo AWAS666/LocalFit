@@ -14,14 +14,23 @@
 	</Design.DataContext>
 	<Grid RowDefinitions="Auto,Auto,*,Auto">
 		<!-- Date Navigation -->
-		<Grid ColumnDefinitions="Auto,*,Auto" Margin="10" Grid.Row="0">
+		<Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="10" Grid.Row="0">
 			<Button Command="{Binding LastDayCommand}" Grid.Column="0">
 				<LucideIcon Kind="ChevronLeft" Size="24"/>
 			</Button>
-			<TextBlock Text="{Binding Current.Date, StringFormat='{}{0:dddd, MMMM d, yyyy}'}" 
-					   FontSize="18" FontWeight="SemiBold" 
-					   HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
-			<Button Command="{Binding NextDayCommand}" Grid.Column="2">
+			<Button Grid.Column="1" Background="Transparent" HorizontalAlignment="Center" HorizontalContentAlignment="Center">
+				<TextBlock Text="{Binding Current.Date, StringFormat='{}{0:dddd, MMMM d, yyyy}'}"
+						   FontSize="18" FontWeight="SemiBold"/>
+				<Button.Flyout>
+					<Flyout>
+						<Calendar SelectedDate="{Binding SelectedCalendarDate}" MinHeight="44"/>
+					</Flyout>
+				</Button.Flyout>
+			</Button>
+			<Button Command="{Binding GoToTodayCommand}" IsVisible="{Binding !IsViewingToday}" Grid.Column="2" Background="Transparent">
+				<LucideIcon Kind="CalendarCheck" Size="24"/>
+			</Button>
+			<Button Command="{Binding NextDayCommand}" Grid.Column="3">
 				<LucideIcon Kind="ChevronRight" Size="24"/>
 			</Button>
 		</Grid>
