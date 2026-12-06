@@ -64,6 +64,7 @@ public partial class DayTrackerViewModel : ObservableObject
     public decimal TotalProtein => Current?.TotalProtein() ?? 0;
     public decimal TotalFat => Current?.TotalFat() ?? 0;
     public decimal TotalCarbs => Current?.TotalCarbs() ?? 0;
+    public decimal TotalSugar => Current?.TotalSugar() ?? 0;
 
     [ObservableProperty]
     private NutritionResult goalNutrition = new();
@@ -72,6 +73,7 @@ public partial class DayTrackerViewModel : ObservableObject
     public string ProteinDisplay => GetDisplay(TotalProtein, GoalNutrition.ProteinGrams);
     public string FatDisplay => GetDisplay(TotalFat, GoalNutrition.FatGrams);
     public string CarbsDisplay => GetDisplay(TotalCarbs, GoalNutrition.CarbsGrams);
+    public string SugarDisplay => $"{TotalSugar:F0}";
 
     public string CaloriesForegroundColor => GetForegroundColor(TotalCalories, GoalNutrition.Calories);
 
@@ -223,10 +225,12 @@ public partial class DayTrackerViewModel : ObservableObject
         OnPropertyChanged(nameof(TotalProtein));
         OnPropertyChanged(nameof(TotalFat));
         OnPropertyChanged(nameof(TotalCarbs));
+        OnPropertyChanged(nameof(TotalSugar));
         OnPropertyChanged(nameof(CaloriesDisplay));
         OnPropertyChanged(nameof(ProteinDisplay));
         OnPropertyChanged(nameof(FatDisplay));
         OnPropertyChanged(nameof(CarbsDisplay));
+        OnPropertyChanged(nameof(SugarDisplay));
         OnPropertyChanged(nameof(CaloriesForegroundColor));
     }
 

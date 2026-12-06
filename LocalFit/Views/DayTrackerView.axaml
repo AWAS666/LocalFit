@@ -62,6 +62,12 @@
 				<StackPanel>
 					<TextBlock Text="{x:Static lang:Resources.DayTracker_Carbs}" FontSize="12" Foreground="#DDDDDD" Opacity="0.9"/>
 					<TextBlock Text="{Binding CarbsDisplay}" FontSize="24" FontWeight="Bold" Foreground="#DDDDDD"/>
+					<TextBlock FontSize="12" Foreground="#DDDDDD" Opacity="0.9">
+						<Run Text="{x:Static lang:Resources.EditFoodDialog_Sugar}"/>
+						<Run Text=" "/>
+						<Run Text="{Binding SugarDisplay}"/>
+						<Run Text="{x:Static lang:Resources.FoodManager_Grams}"/>
+					</TextBlock>
 				</StackPanel>
 			</Border>
 		</Grid>
