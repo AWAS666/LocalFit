@@ -169,15 +169,12 @@ public partial class DayTrackerViewModel : ObservableObject
     private async Task AddFoodToDay(FoodPresets preset, decimal amount)
     {
         using var db = new UserContext();
-        db.Attach(Current!);
         var presetEntity = await db.FoodPresets.FindAsync(preset.Id);
         if (presetEntity == null) return;
 
-        // Increment use count and save last amount
         presetEntity.UseCount++;
         presetEntity.LastAmount = amount;
         presetEntity.Updated = DateTime.UtcNow;
-        db.FoodPresets.Update(presetEntity);
 
         var foodEaten = new FoodEaten
         {
@@ -192,12 +189,10 @@ public partial class DayTrackerViewModel : ObservableObject
             BaseCarbs = presetEntity.Carbs,
             BaseSugar = presetEntity.Sugar
         };
-        Current!.FoodsEaten.Add(foodEaten);
-        db.Day.Update(Current);
+        db.FoodEaten.Add(foodEaten);
         await db.SaveChangesAsync();
 
-        // Reload to get the entity with Preset loaded
-        db.Entry(foodEaten).Reference(x => x.Preset).Load();
+        Current.FoodsEaten.Add(foodEaten);
         Eaten.Add(foodEaten);
         Update();
     }
@@ -222,10 +217,14 @@ public partial class DayTrackerViewModel : ObservableObject
     private async Task RemoveFood(FoodEaten food)
     {
         using var db = new UserContext();
-        db.Attach(Current!);
-        Current!.FoodsEaten.Remove(food);
-        db.Day.Update(Current);
-        await db.SaveChangesAsync();
+        var entry = await db.FoodEaten.FindAsync(food.Id);
+        if (entry != null)
+        {
+            db.FoodEaten.Remove(entry);
+            await db.SaveChangesAsync();
+        }
+
+        Current.FoodsEaten.Remove(food);
         Eaten.Remove(food);
         Update();
     }
