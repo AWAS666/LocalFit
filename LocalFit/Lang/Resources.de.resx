@@ -405,4 +405,19 @@
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>Proteinreich</value>
 	</data>
+	<data name="FoodUnit_Per100g" xml:space="preserve">
+		<value>/100g</value>
+	</data>
+	<data name="FoodUnit_PerPiece" xml:space="preserve">
+		<value>/Stück</value>
+	</data>
+	<data name="FoodUnit_Grams" xml:space="preserve">
+		<value>g</value>
+	</data>
+	<data name="FoodUnit_Piece" xml:space="preserve">
+		<value>Stück</value>
+	</data>
+	<data name="FoodUnit_Pieces" xml:space="preserve">
+		<value>Stücke</value>
+	</data>
 </root>

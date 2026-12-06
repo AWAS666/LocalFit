@@ -574,6 +574,51 @@ namespace LocalFit.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to g.
+        /// </summary>
+        public static string FoodUnit_Grams {
+            get {
+                return ResourceManager.GetString("FoodUnit_Grams", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to /100g.
+        /// </summary>
+        public static string FoodUnit_Per100g {
+            get {
+                return ResourceManager.GetString("FoodUnit_Per100g", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to /piece.
+        /// </summary>
+        public static string FoodUnit_PerPiece {
+            get {
+                return ResourceManager.GetString("FoodUnit_PerPiece", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to piece.
+        /// </summary>
+        public static string FoodUnit_Piece {
+            get {
+                return ResourceManager.GetString("FoodUnit_Piece", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to pieces.
+        /// </summary>
+        public static string FoodUnit_Pieces {
+            get {
+                return ResourceManager.GetString("FoodUnit_Pieces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Calorie Goal:.
         /// </summary>
         public static string GoalSetupDialog_CalorieGoal {

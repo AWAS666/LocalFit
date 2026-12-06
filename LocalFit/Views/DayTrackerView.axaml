@@ -66,7 +66,14 @@
 							<StackPanel Margin="10">
 								<TextBlock Text="{Binding Preset.Name}" FontWeight="SemiBold" FontSize="16"/>
 								<TextBlock FontSize="12" Margin="0,4,0,0">
-									<Run Text="{Binding AmountDisplay}"/>
+									<Run>
+										<Run.Text>
+											<MultiBinding Converter="{StaticResource FoodUnitDisplayConverter}">
+												<Binding Path="Amount"/>
+												<Binding Path="Unit"/>
+											</MultiBinding>
+										</Run.Text>
+									</Run>
 									<Run Text=" | "/>
 									<Run Text="{Binding Calories, StringFormat='{}{0:F0} '}"/>
 									<Run Text="{x:Static lang:Resources.NutritionCalculator_Kcal}"/>

@@ -402,6 +402,21 @@
 	<data name="DietType_LowCarb" xml:space="preserve">
 		<value>Низкоуглеводная</value>
 	</data>
+	<data name="FoodUnit_Per100g" xml:space="preserve">
+		<value>/100г</value>
+	</data>
+	<data name="FoodUnit_PerPiece" xml:space="preserve">
+		<value>/шт.</value>
+	</data>
+	<data name="FoodUnit_Grams" xml:space="preserve">
+		<value>г</value>
+	</data>
+	<data name="FoodUnit_Piece" xml:space="preserve">
+		<value>шт.</value>
+	</data>
+	<data name="FoodUnit_Pieces" xml:space="preserve">
+		<value>шт.</value>
+	</data>
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>Высокобелковая</value>
 	</data>

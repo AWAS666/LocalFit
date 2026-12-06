@@ -32,25 +32,25 @@
 									<Run Text="{Binding Calories}"/>
 									<Run Text=" "/>
 									<Run Text="{x:Static lang:Resources.NutritionCalculator_Kcal}"/>
-									<Run Text="{Binding UnitDisplay}"/>
+									<Run Text="{Binding Unit, Converter={StaticResource FoodUnitDisplayConverter}, ConverterParameter=per}"/>
 									<Run Text=" | "/>
 									<Run Text="{x:Static lang:Resources.FoodManager_P}"/>
 									<Run Text=" "/>
 									<Run Text="{Binding Protein}"/>
 									<Run Text="{x:Static lang:Resources.FoodManager_Grams}"/>
-									<Run Text="{Binding UnitDisplay}"/>
+									<Run Text="{Binding Unit, Converter={StaticResource FoodUnitDisplayConverter}, ConverterParameter=per}"/>
 									<Run Text=" | "/>
 									<Run Text="{x:Static lang:Resources.FoodManager_F}"/>
 									<Run Text=" "/>
 									<Run Text="{Binding Fat}"/>
 									<Run Text="{x:Static lang:Resources.FoodManager_Grams}"/>
-									<Run Text="{Binding UnitDisplay}"/>
+									<Run Text="{Binding Unit, Converter={StaticResource FoodUnitDisplayConverter}, ConverterParameter=per}"/>
 									<Run Text=" | "/>
 									<Run Text="{x:Static lang:Resources.FoodManager_C}"/>
 									<Run Text=" "/>
 									<Run Text="{Binding Carbs}"/>
 									<Run Text="{x:Static lang:Resources.FoodManager_Grams}"/>
-									<Run Text="{Binding UnitDisplay}"/>
+									<Run Text="{Binding Unit, Converter={StaticResource FoodUnitDisplayConverter}, ConverterParameter=per}"/>
 								</TextBlock>
 							</StackPanel>
 							<Button Command="{Binding $parent[UserControl].DataContext.ShowEditFoodDialogCommand}" 

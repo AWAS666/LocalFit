@@ -402,6 +402,21 @@
 	<data name="DietType_LowCarb" xml:space="preserve">
 		<value>低碳水</value>
 	</data>
+	<data name="FoodUnit_Per100g" xml:space="preserve">
+		<value>/100克</value>
+	</data>
+	<data name="FoodUnit_PerPiece" xml:space="preserve">
+		<value>/个</value>
+	</data>
+	<data name="FoodUnit_Grams" xml:space="preserve">
+		<value>克</value>
+	</data>
+	<data name="FoodUnit_Piece" xml:space="preserve">
+		<value>个</value>
+	</data>
+	<data name="FoodUnit_Pieces" xml:space="preserve">
+		<value>个</value>
+	</data>
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>高蛋白</value>
 	</data>

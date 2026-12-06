@@ -16,8 +16,7 @@ public partial class EditEatenFoodDialogViewModel : DialogViewModel<FoodEaten>
     private decimal? amount;
 
     public string FoodName => FoodEaten.Preset.Name;
-    public string UnitDisplay => FoodEaten.Preset.Unit == FoodUnit.Gram100 ? "g" : "piece(s)";
-    public decimal Increment => FoodUnitHelper.GetIncrementForUnit(FoodEaten.Preset.Unit);
+    public decimal Increment => FoodUnitHelper.GetIncrementForUnit(FoodEaten.Unit);
 
     public EditEatenFoodDialogViewModel(FoodEaten foodEaten)
     {

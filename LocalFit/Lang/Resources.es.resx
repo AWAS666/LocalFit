@@ -402,6 +402,21 @@
 	<data name="DietType_LowCarb" xml:space="preserve">
 		<value>Baja en Carbohidratos</value>
 	</data>
+	<data name="FoodUnit_Per100g" xml:space="preserve">
+		<value>/100g</value>
+	</data>
+	<data name="FoodUnit_PerPiece" xml:space="preserve">
+		<value>/unidad</value>
+	</data>
+	<data name="FoodUnit_Grams" xml:space="preserve">
+		<value>g</value>
+	</data>
+	<data name="FoodUnit_Piece" xml:space="preserve">
+		<value>unidad</value>
+	</data>
+	<data name="FoodUnit_Pieces" xml:space="preserve">
+		<value>unidades</value>
+	</data>
 	<data name="DietType_HighProtein" xml:space="preserve">
 		<value>Alta en Proteína</value>
 	</data>

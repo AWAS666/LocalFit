@@ -46,8 +46,6 @@ public class FoodPresets
     public bool IsDeleted { get; set; } = false;
     public DateTime Created { get; set; } = DateTime.UtcNow;
     public DateTime Updated { get; set; } = DateTime.UtcNow;
-
-    public string UnitDisplay => Unit == FoodUnit.Gram100 ? "/100g" : "/piece";
 }
 
 public class FoodEaten
@@ -70,10 +68,6 @@ public class FoodEaten
     public decimal Sugar => BaseSugar * DayTracker.GetMultiplier(Unit, Amount);
     public DateTime Created { get; set; } = DateTime.UtcNow;
     public DateTime Updated { get; set; } = DateTime.UtcNow;
-
-    public string AmountDisplay => Unit == FoodUnit.Gram100
-        ? $"{Amount:F0}g"
-        : $"{Amount:F0} piece{(Amount == 1 ? "" : "s")}";
 }
 public enum FoodUnit
 {
