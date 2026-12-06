@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using LocalFit.Lib;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -142,8 +143,15 @@ public partial class DayTrackerViewModel : ObservableObject
     {
         dialogViewModel.OnFoodSelected += async (preset, amount) =>
         {
-            await AddFoodToDay(preset, amount);
-            IsAddFoodDialogVisible = false;
+            try
+            {
+                await AddFoodToDay(preset, amount);
+                IsAddFoodDialogVisible = false;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to add food to the day");
+            }
         };
         dialogViewModel.OnCancel += () =>
         {

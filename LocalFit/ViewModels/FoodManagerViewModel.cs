@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -33,7 +34,19 @@ public partial class FoodManagerViewModel : ObservableObject
 
     public FoodManagerViewModel(MainViewModel mainViewModel)
     {
-        _ = LoadFoods();
+        _ = LoadFoodsSafe();
+    }
+
+    private async Task LoadFoodsSafe()
+    {
+        try
+        {
+            await LoadFoods();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Failed to load foods");
+        }
     }
 
 
@@ -72,9 +85,16 @@ public partial class FoodManagerViewModel : ObservableObject
     {
         dialogViewModel.OnSaved += async (preset) =>
         {
-            await LoadFoods();
-            IsEditFoodDialogVisible = false;
-            EditFoodDialogViewModel = null;
+            try
+            {
+                await LoadFoods();
+                IsEditFoodDialogVisible = false;
+                EditFoodDialogViewModel = null;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to refresh foods after saving a preset");
+            }
         };
         dialogViewModel.OnCancel += () =>
         {

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LocalFit.Lib;
 using LocalFit.Lib.DataBase;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -50,7 +51,19 @@ public partial class AddFoodDialogViewModel : DialogViewModel
 
     public AddFoodDialogViewModel()
     {
-        _ = LoadFoods();
+        _ = LoadFoodsSafe();
+    }
+
+    private async Task LoadFoodsSafe()
+    {
+        try
+        {
+            await LoadFoods();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Failed to load foods");
+        }
     }
 
     partial void OnSearchTextChanged(string value)
@@ -135,10 +148,17 @@ public partial class AddFoodDialogViewModel : DialogViewModel
     {
         dialogViewModel.OnSaved += async (preset) =>
         {
-            await LoadFoods();
-            SelectedFood = preset;
-            IsEditFoodDialogVisible = false;
-            EditFoodDialogViewModel = null;
+            try
+            {
+                await LoadFoods();
+                SelectedFood = preset;
+                IsEditFoodDialogVisible = false;
+                EditFoodDialogViewModel = null;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Failed to refresh foods after creating a preset");
+            }
         };
         dialogViewModel.OnCancel += () =>
         {
