@@ -1,6 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LiveChartsCore;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using LocalFit.Charts;
 using LocalFit.Lang;
+using LocalFit.Lib.Charts;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -38,9 +44,32 @@ public partial class WeightTrackerViewModel : ObservableObject
     [ObservableProperty]
     private ConfirmDialogViewModel? confirmDialogViewModel;
 
+    [ObservableProperty]
+    private ChartRange selectedRange = ChartRange.Month;
+
+    public ChartRange[] Ranges { get; } = Enum.GetValues<ChartRange>();
+
+    [ObservableProperty]
+    private ISeries[] weightSeries = [];
+
+    [ObservableProperty]
+    private Axis[] weightXAxes = ChartStyle.DateAxis();
+
+    [ObservableProperty]
+    private Axis[] weightYAxes = ChartStyle.ValueAxis();
+
+    private int weightPointCount;
+
+    public bool HasWeightChart => weightPointCount >= 2;
+
     public WeightTrackerViewModel(MainViewModel mainViewModel)
     {
         LoadWeights();
+    }
+
+    partial void OnSelectedRangeChanged(ChartRange value)
+    {
+        LoadWeightChart();
     }
 
     private void LoadWeights()
@@ -49,6 +78,39 @@ public partial class WeightTrackerViewModel : ObservableObject
         Current = db.GetLatestWeight();
         var history = db.Weight.OrderByDescending(x => x.Created).Take(20).ToList();
         WeightHistory = new ObservableCollection<WeightTracker>(history);
+        LoadWeightChart();
+    }
+
+    private void LoadWeightChart()
+    {
+        using var db = new UserContext();
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var start = ChartData.RangeStart(SelectedRange, today);
+        var query = db.Weight.AsQueryable();
+        if (start is DateOnly from)
+        {
+            var fromUtc = DateTime.SpecifyKind(from.ToDateTime(TimeOnly.MinValue), DateTimeKind.Local).ToUniversalTime();
+            query = query.Where(weight => weight.Created >= fromUtc);
+        }
+
+        var points = ChartData.WeightPoints(query.ToList(), start);
+        weightPointCount = points.Count;
+        OnPropertyChanged(nameof(HasWeightChart));
+        WeightSeries =
+        [
+            new LineSeries<DateTimePoint>
+            {
+                Name = Prompt("Chart_Weight"),
+                Values = points
+                    .Select(point => new DateTimePoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Weight))
+                    .ToArray(),
+                Stroke = new SolidColorPaint(ChartStyle.LightColor) { StrokeThickness = 3 },
+                Fill = null,
+                GeometrySize = 8,
+                GeometryFill = new SolidColorPaint(ChartStyle.LightColor),
+                GeometryStroke = null
+            }
+        ];
     }
 
     private void SetupAddWeightDialog(AddWeightDialogViewModel dialogViewModel)

@@ -5,13 +5,15 @@
 			 xmlns:vm="using:LocalFit.ViewModels"
 			 xmlns:local="using:LocalFit.Views.Dialogs"
 			 xmlns:lang="using:LocalFit.Lang"
+			 xmlns:charts="using:LocalFit.Lib.Charts"
+			 xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
 			 mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="800"
 			 x:Class="LocalFit.Views.WeightTrackerView"
 			 x:DataType="vm:WeightTrackerViewModel">
 	<Design.DataContext>
 		<vm:WeightTrackerViewModel/>
 	</Design.DataContext>
-	<Grid RowDefinitions="Auto,*,Auto">
+	<Grid RowDefinitions="Auto,Auto,*,Auto">
 		<!-- Current Weight Display -->
 		<Border Background="#222222" CornerRadius="12" Padding="30" Margin="20" Grid.Row="0"
 				IsVisible="{Binding Current, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -30,8 +32,30 @@
 			</StackPanel>
 		</Border>
 		
+		<Border Background="#222222" CornerRadius="12" Padding="16" Margin="20,0,20,10" Grid.Row="1"
+				IsVisible="{Binding HasWeightChart}">
+			<StackPanel>
+				<Grid ColumnDefinitions="*,Auto">
+					<TextBlock Text="{x:Static lang:Resources.Chart_Weight}" FontSize="16" Foreground="#DDDDDD" VerticalAlignment="Center"/>
+					<ComboBox Grid.Column="1" ItemsSource="{Binding Ranges}" SelectedItem="{Binding SelectedRange}" MinWidth="120" Margin="12,0,0,0">
+						<ComboBox.ItemTemplate>
+							<DataTemplate x:DataType="charts:ChartRange">
+								<TextBlock Text="{Binding Converter={StaticResource ChartRangeDisplayConverter}}"/>
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
+				</Grid>
+				<lvc:CartesianChart Series="{Binding WeightSeries}"
+									XAxes="{Binding WeightXAxes}"
+									YAxes="{Binding WeightYAxes}"
+									LegendPosition="Hidden"
+									Height="200"
+									Margin="0,10,0,0"/>
+			</StackPanel>
+		</Border>
+
 		<!-- Weight History -->
-		<Grid Grid.Row="1" Margin="10" RowDefinitions="Auto,*">
+		<Grid Grid.Row="2" Margin="10" RowDefinitions="Auto,*">
 			<TextBlock Text="{x:Static lang:Resources.WeightTracker_WeightHistory}" FontSize="18" FontWeight="SemiBold" Margin="10,0" Grid.Row="0"/>
 			<ListBox ItemsSource="{Binding WeightHistory}" Background="Transparent" Grid.Row="1">
 					<ListBox.ItemTemplate>
@@ -85,7 +109,7 @@
 		</Grid>
 		
 		<!-- Add Weight Button -->
-		<Grid ColumnDefinitions="*,Auto,*" Margin="20,10" Grid.Row="2">
+		<Grid ColumnDefinitions="*,Auto,*" Margin="20,10" Grid.Row="3">
 			<!-- Placeholder to match pagination width in FoodManager (44 + 15 + ~30 + 15 + 44 = ~148px) -->
 			<Rectangle Grid.Column="1" Width="150" Opacity="0"/>
 			<Button Command="{Binding ShowAddWeightDialogCommand}" 
@@ -101,7 +125,7 @@
 		</Grid>
 		
 		<!-- Dialog Overlay -->
-		<Grid IsVisible="{Binding IsAddWeightDialogVisible}" ZIndex="100" Grid.Row="0" Grid.RowSpan="3">
+		<Grid IsVisible="{Binding IsAddWeightDialogVisible}" ZIndex="100" Grid.Row="0" Grid.RowSpan="4">
 			<Rectangle Fill="#80000000" Opacity="0.7"/>
 			<Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
 					CornerRadius="8" 
@@ -115,7 +139,7 @@
 				<local:AddWeightDialog DataContext="{Binding AddWeightDialogViewModel}"/>
 			</Border>
 		</Grid>
-		<Grid IsVisible="{Binding IsConfirmDialogVisible}" ZIndex="110" Grid.Row="0" Grid.RowSpan="3">
+		<Grid IsVisible="{Binding IsConfirmDialogVisible}" ZIndex="110" Grid.Row="0" Grid.RowSpan="4">
 			<Rectangle Fill="#80000000" Opacity="0.7"/>
 			<Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
 					CornerRadius="8"
