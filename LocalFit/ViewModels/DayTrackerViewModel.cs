@@ -1,7 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using LiveChartsCore;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using LiveChartsCore.SkiaSharpView.Painting.Effects;
+using LocalFit.Charts;
 using LocalFit.Lang;
 using LocalFit.Lib;
+using LocalFit.Lib.Charts;
 using LocalFit.Lib.DataBase;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -114,6 +121,23 @@ public partial class DayTrackerViewModel : ObservableObject
 
     [ObservableProperty]
     private ConfirmDialogViewModel? confirmDialogViewModel;
+
+    [ObservableProperty]
+    private bool isCalorieChartVisible;
+
+    [ObservableProperty]
+    private ChartRange selectedRange = ChartRange.Month;
+
+    public ChartRange[] Ranges { get; } = Enum.GetValues<ChartRange>();
+
+    [ObservableProperty]
+    private ISeries[] calorieSeries = [];
+
+    [ObservableProperty]
+    private Axis[] calorieXAxes = ChartStyle.DateAxis();
+
+    [ObservableProperty]
+    private Axis[] calorieYAxes = ChartStyle.ValueAxis();
 
 
     private NutritionResult CalculateGoalNutrition()
@@ -247,6 +271,96 @@ public partial class DayTrackerViewModel : ObservableObject
         OnPropertyChanged(nameof(CarbsDisplay));
         OnPropertyChanged(nameof(SugarDisplay));
         OnPropertyChanged(nameof(CaloriesForegroundColor));
+        if (IsCalorieChartVisible)
+        {
+            LoadCalorieChart();
+        }
+    }
+
+    partial void OnSelectedRangeChanged(ChartRange value)
+    {
+        if (IsCalorieChartVisible)
+        {
+            LoadCalorieChart();
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleCalorieChart()
+    {
+        IsCalorieChartVisible = !IsCalorieChartVisible;
+        if (IsCalorieChartVisible)
+        {
+            LoadCalorieChart();
+        }
+    }
+
+    private void LoadCalorieChart()
+    {
+        using var db = new UserContext();
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var start = ChartData.RangeStart(SelectedRange, today)
+            ?? db.Day.OrderBy(day => day.Date).Select(day => (DateOnly?)day.Date).FirstOrDefault()
+            ?? today;
+        var days = db.Day
+            .Include(day => day.FoodsEaten)
+            .Include(day => day.Weight)
+            .Include(day => day.Goal)
+            .Where(day => day.Date >= start && day.Date <= today)
+            .ToList();
+        var rows = ChartData.DailyCalories(days, start, today);
+
+        var withinGoal = new List<DateTimePoint>();
+        var overGoal = new List<DateTimePoint>();
+        var goalLine = new List<DateTimePoint>();
+        foreach (var row in rows)
+        {
+            var date = row.Date.ToDateTime(TimeOnly.MinValue);
+            var calories = (double)row.Calories;
+            if (row.Goal is decimal goalCalories && row.Calories > goalCalories)
+            {
+                overGoal.Add(new DateTimePoint(date, calories));
+            }
+            else
+            {
+                withinGoal.Add(new DateTimePoint(date, calories));
+            }
+
+            if (row.Goal is decimal goal)
+            {
+                goalLine.Add(new DateTimePoint(date, (double)goal));
+            }
+        }
+
+        CalorieSeries =
+        [
+            new ColumnSeries<DateTimePoint>
+            {
+                Name = Prompt("Chart_Calories"),
+                Values = withinGoal,
+                Fill = new SolidColorPaint(ChartStyle.LightColor),
+                Stroke = null,
+                IgnoresBarPosition = true
+            },
+            new ColumnSeries<DateTimePoint>
+            {
+                Values = overGoal,
+                Fill = new SolidColorPaint(ChartStyle.CalorieWarningColor),
+                Stroke = null,
+                IgnoresBarPosition = true
+            },
+            new StepLineSeries<DateTimePoint>
+            {
+                Values = goalLine,
+                Stroke = new SolidColorPaint(ChartStyle.WhiteColor)
+                {
+                    StrokeThickness = 2,
+                    PathEffect = new DashEffect([6f, 6f])
+                },
+                Fill = null,
+                GeometrySize = 0
+            }
+        ];
     }
 
     private void ShowConfirm(string message, Func<Task> onConfirmed)

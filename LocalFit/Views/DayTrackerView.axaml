@@ -6,6 +6,8 @@
 			 xmlns:local="using:LocalFit.Views.Dialogs"
 			 xmlns:lucide="using:Lucide.Avalonia"
 			 xmlns:lang="using:LocalFit.Lang"
+			 xmlns:charts="using:LocalFit.Lib.Charts"
+			 xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
 			 mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="800"
 			 x:Class="LocalFit.Views.DayTrackerView"
 			 x:DataType="vm:DayTrackerViewModel">
@@ -37,12 +39,23 @@
 		
 		<!-- Nutrition Summary Cards -->
 		<Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*" Margin="10" ColumnSpacing="10" RowSpacing="10">
-			<Border Background="#222222" CornerRadius="8" Padding="15" Grid.Row="0" Grid.Column="0">
-				<StackPanel>
-					<TextBlock Text="{x:Static lang:Resources.DayTracker_Calories}" FontSize="12" Foreground="{Binding CaloriesForegroundColor}" Opacity="0.9"/>
-					<TextBlock Text="{Binding CaloriesDisplay}" FontSize="24" FontWeight="Bold" Foreground="{Binding CaloriesForegroundColor}"/>
-				</StackPanel>
-			</Border>
+			<Button Command="{Binding ToggleCalorieChartCommand}"
+					Background="#222222"
+					CornerRadius="8"
+					Padding="15"
+					Grid.Row="0"
+					Grid.Column="0"
+					HorizontalAlignment="Stretch"
+					HorizontalContentAlignment="Stretch"
+					VerticalContentAlignment="Stretch">
+				<Grid>
+					<StackPanel HorizontalAlignment="Left">
+						<TextBlock Text="{x:Static lang:Resources.DayTracker_Calories}" FontSize="12" Foreground="{Binding CaloriesForegroundColor}" Opacity="0.9"/>
+						<TextBlock Text="{Binding CaloriesDisplay}" FontSize="24" FontWeight="Bold" Foreground="{Binding CaloriesForegroundColor}"/>
+					</StackPanel>
+					<LucideIcon Kind="ChartColumn" Size="16" HorizontalAlignment="Right" VerticalAlignment="Top" Foreground="#DDDDDD"/>
+				</Grid>
+			</Button>
 			
 			<Border Background="#222222" CornerRadius="8" Padding="15" Grid.Row="0" Grid.Column="1">
 				<StackPanel>
@@ -73,7 +86,7 @@
 		</Grid>
 		
 		<!-- Foods Eaten List -->
-		<Grid Grid.Row="2">
+		<Grid Grid.Row="2" IsVisible="{Binding !IsCalorieChartVisible}">
 		<ListBox ItemsSource="{Binding Eaten}" Background="Transparent" Margin="10">
 				<ListBox.ItemTemplate>
 					<DataTemplate>
@@ -122,6 +135,30 @@
 				   Opacity="0.7"
 				   Margin="20"/>
 		</Grid>
+		<Border Grid.Row="2"
+				IsVisible="{Binding IsCalorieChartVisible}"
+				Background="#222222"
+				CornerRadius="12"
+				Padding="16"
+				Margin="10">
+			<DockPanel>
+				<Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+					<TextBlock Text="{x:Static lang:Resources.Chart_Calories}" FontSize="16" Foreground="#DDDDDD" VerticalAlignment="Center"/>
+					<ComboBox Grid.Column="1" ItemsSource="{Binding Ranges}" SelectedItem="{Binding SelectedRange}" MinWidth="120" Margin="12,0,0,0">
+						<ComboBox.ItemTemplate>
+							<DataTemplate x:DataType="charts:ChartRange">
+								<TextBlock Text="{Binding Converter={StaticResource ChartRangeDisplayConverter}}"/>
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
+				</Grid>
+				<lvc:CartesianChart Series="{Binding CalorieSeries}"
+									XAxes="{Binding CalorieXAxes}"
+									YAxes="{Binding CalorieYAxes}"
+									LegendPosition="Hidden"
+									VerticalAlignment="Stretch"/>
+			</DockPanel>
+		</Border>
 		
 		<!-- Add Food Button -->
 		<Grid ColumnDefinitions="*,Auto,*" Margin="20,10" Grid.Row="3">
