@@ -60,6 +60,8 @@ public partial class WeightTrackerViewModel : ObservableObject
 
     private int weightPointCount;
 
+    private bool didWidenRange;
+
     public bool HasWeightChart => weightPointCount >= 2;
 
     public WeightTrackerViewModel(MainViewModel mainViewModel)
@@ -84,6 +86,7 @@ public partial class WeightTrackerViewModel : ObservableObject
     private void LoadWeightChart()
     {
         using var db = new UserContext();
+        var totalCount = db.Weight.Count();
         var today = DateOnly.FromDateTime(DateTime.Now);
         var start = ChartData.RangeStart(SelectedRange, today);
         var query = db.Weight.AsQueryable();
@@ -94,7 +97,15 @@ public partial class WeightTrackerViewModel : ObservableObject
         }
 
         var points = ChartData.WeightPoints(query.ToList(), start);
-        weightPointCount = points.Count;
+        if (!didWidenRange && points.Count < 2 && totalCount >= 2 && SelectedRange != ChartRange.All)
+        {
+            didWidenRange = true;
+            SelectedRange = ChartRange.All;
+            return;
+        }
+
+        didWidenRange = true;
+        weightPointCount = totalCount;
         OnPropertyChanged(nameof(HasWeightChart));
         WeightSeries =
         [
