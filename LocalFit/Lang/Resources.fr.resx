@@ -438,4 +438,22 @@
 	<data name="Empty_Weights" xml:space="preserve">
 		<value>Aucune pesée pour le moment</value>
 	</data>
+	<data name="ChartRange_Week" xml:space="preserve">
+		<value>7 jours</value>
+	</data>
+	<data name="ChartRange_Month" xml:space="preserve">
+		<value>30 jours</value>
+	</data>
+	<data name="ChartRange_Quarter" xml:space="preserve">
+		<value>90 jours</value>
+	</data>
+	<data name="ChartRange_All" xml:space="preserve">
+		<value>Tout</value>
+	</data>
+	<data name="Chart_Weight" xml:space="preserve">
+		<value>Évolution du poids</value>
+	</data>
+	<data name="Chart_Calories" xml:space="preserve">
+		<value>Calories quotidiennes</value>
+	</data>
 </root>

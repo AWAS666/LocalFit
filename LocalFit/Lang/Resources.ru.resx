@@ -438,4 +438,22 @@
 	<data name="Empty_Weights" xml:space="preserve">
 		<value>Пока нет записей веса</value>
 	</data>
+	<data name="ChartRange_Week" xml:space="preserve">
+		<value>7 дней</value>
+	</data>
+	<data name="ChartRange_Month" xml:space="preserve">
+		<value>30 дней</value>
+	</data>
+	<data name="ChartRange_Quarter" xml:space="preserve">
+		<value>90 дней</value>
+	</data>
+	<data name="ChartRange_All" xml:space="preserve">
+		<value>Все</value>
+	</data>
+	<data name="Chart_Weight" xml:space="preserve">
+		<value>Динамика веса</value>
+	</data>
+	<data name="Chart_Calories" xml:space="preserve">
+		<value>Калории за день</value>
+	</data>
 </root>

@@ -241,6 +241,60 @@ namespace LocalFit.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Daily calories.
+        /// </summary>
+        public static string Chart_Calories {
+            get {
+                return ResourceManager.GetString("Chart_Calories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weight trend.
+        /// </summary>
+        public static string Chart_Weight {
+            get {
+                return ResourceManager.GetString("Chart_Weight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        public static string ChartRange_All {
+            get {
+                return ResourceManager.GetString("ChartRange_All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 30 days.
+        /// </summary>
+        public static string ChartRange_Month {
+            get {
+                return ResourceManager.GetString("ChartRange_Month", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 90 days.
+        /// </summary>
+        public static string ChartRange_Quarter {
+            get {
+                return ResourceManager.GetString("ChartRange_Quarter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 7 days.
+        /// </summary>
+        public static string ChartRange_Week {
+            get {
+                return ResourceManager.GetString("ChartRange_Week", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Remove this food from the day?.
         /// </summary>
         public static string Confirm_Food {
